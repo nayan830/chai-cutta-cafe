@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chai Sutta – Asli Wali Chai</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;600&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brown: #3B1F0B;
+  --orange: #D4731A;
+  --cream: #FFF5E1;
+  --dark: #110800;
+  --light-orange: #f0a04a;
+  --muted: #c4a882;
+  --glow: rgba(212,115,26,0.6);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--cream);font-family:'Noto Sans',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* ── COFFEE CUP CURSOR ── */
+#coffee-cursor{
+  position:fixed;top:0;left:0;
+  width:44px;height:44px;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-80%);
+  transition:transform .08s ease;
+  filter:drop-shadow(0 0 8px rgba(212,115,26,.8)) drop-shadow(0 0 20px rgba(212,115,26,.4));
+  will-change:left,top;
+}
+#coffee-cursor.hover-big{
+  filter:drop-shadow(0 0 14px rgba(212,115,26,1)) drop-shadow(0 0 30px rgba(212,115,26,.6));
+  transform:translate(-50%,-80%) scale(1.3);
+}
+#coffee-cursor.clicking{
+  transform:translate(-50%,-80%) scale(.85) rotate(-15deg);
+}
+
+/* ── GLOW BLINK ANIMATIONS ── */
+@keyframes glowBlink{
+  0%,100%{text-shadow:3px 3px 0 rgba(140,60,5,.9),6px 6px 0 rgba(80,30,0,.7),0 0 20px rgba(212,115,26,.3),0 0 40px rgba(212,115,26,.15);}
+  50%{text-shadow:3px 3px 0 rgba(140,60,5,.9),6px 6px 0 rgba(80,30,0,.7),0 0 35px rgba(212,115,26,.9),0 0 70px rgba(255,160,40,.5),0 0 100px rgba(212,115,26,.25);}
+}
+@keyframes navLogoBlink{
+  0%,100%{text-shadow:0 0 15px rgba(212,115,26,.6),2px 2px 0 #7a3800,5px 5px 0 #3a1800;}
+  50%{text-shadow:0 0 30px rgba(212,115,26,1),0 0 60px rgba(255,160,40,.7),2px 2px 0 #7a3800,5px 5px 0 #3a1800;}
+}
+@keyframes priceBlink{
+  0%,100%{text-shadow:2px 2px 0 rgba(100,40,0,.6),0 0 15px rgba(212,115,26,.3);}
+  50%{text-shadow:2px 2px 0 rgba(100,40,0,.6),0 0 25px rgba(212,115,26,.9),0 0 50px rgba(255,160,40,.4);}
+}
+@keyframes tagBlink{
+  0%,100%{box-shadow:0 0 6px rgba(212,115,26,.1);border-color:rgba(212,115,26,.25);}
+  50%{box-shadow:0 0 16px rgba(212,115,26,.5),0 0 30px rgba(212,115,26,.2);border-color:rgba(212,115,26,.7);}
+}
+@keyframes headingBlink{
+  0%,100%{text-shadow:3px 3px 0 rgba(120,50,5,.7),7px 7px 0 rgba(60,20,0,.5),0 0 20px rgba(212,115,26,.2);}
+  50%{text-shadow:3px 3px 0 rgba(120,50,5,.7),7px 7px 0 rgba(60,20,0,.5),0 0 40px rgba(212,115,26,.7),0 0 80px rgba(255,160,40,.3);}
+}
+@keyframes statBlink{
+  0%,100%{text-shadow:2px 2px 0 rgba(100,40,0,.7),0 0 20px rgba(212,115,26,.3);}
+  50%{text-shadow:2px 2px 0 rgba(100,40,0,.7),0 0 35px rgba(212,115,26,1),0 0 60px rgba(255,160,40,.4);}
+}
+@keyframes dividerBlink{
+  0%,100%{text-shadow:0 0 10px rgba(212,115,26,.4);}
+  50%{text-shadow:0 0 20px rgba(212,115,26,1),0 0 40px rgba(255,160,40,.5);}
+}
+@keyframes logoBlink{
+  0%,100%{text-shadow:3px 3px 0 rgba(100,40,0,.7),0 0 20px rgba(212,115,26,.3);}
+  50%{text-shadow:3px 3px 0 rgba(100,40,0,.7),0 0 35px rgba(212,115,26,1),0 0 60px rgba(255,160,40,.4);}
+}
+@keyframes starsBlink{
+  0%,100%{text-shadow:0 0 6px rgba(212,115,26,.3);}
+  60%{text-shadow:0 0 18px rgba(212,115,26,.9),0 0 35px rgba(255,160,40,.4);}
+}
+@keyframes openSignBlink{
+  0%,100%{opacity:.85;}
+  50%{opacity:1;filter:drop-shadow(0 0 8px #44ee44);}
+}
+
+/* Apply glow blink to highlighted elements */
+.hero-title span{ animation:glowBlink 2.8s ease-in-out infinite,fadeUp .7s .4s forwards; opacity:0; }
+.nav-logo{ animation:navLogoBlink 3s ease-in-out infinite; }
+.menu-price{ animation:priceBlink 2.5s ease-in-out infinite; }
+.menu-tag{ animation:tagBlink 3.2s ease-in-out infinite; }
+.section-heading span{ animation:headingBlink 3s ease-in-out infinite; }
+.stat-num{ animation:statBlink 2.8s ease-in-out infinite; }
+.divider-text{ animation:dividerBlink 2.5s ease-in-out infinite; }
+.footer-brand .logo{ animation:logoBlink 3s ease-in-out infinite; }
+.testi-stars{ animation:starsBlink 2.2s ease-in-out infinite; }
+
+/* CUP STEAM ANIMATION */
+.cup-steam path{animation:cupSteam 1.8s ease-in-out infinite;}
+.cup-steam path:nth-child(1){animation-delay:0s;}
+.cup-steam path:nth-child(2){animation-delay:.3s;}
+.cup-steam path:nth-child(3){animation-delay:.6s;}
+@keyframes cupSteam{
+  0%,100%{transform:translateY(0) scaleX(1);opacity:.8;}
+  50%{transform:translateY(-4px) scaleX(.4);opacity:.15;}
+}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.5;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(8,4,0,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,115,26,0.35);transition:all .3s;box-shadow:0 4px 40px rgba(212,115,26,0.15);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:4px;color:var(--orange);text-shadow:0 0 20px rgba(212,115,26,0.9),0 0 50px rgba(212,115,26,0.4),2px 2px 0 #7a3800,5px 5px 0 #3a1800,0 0 80px rgba(255,160,40,0.2);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:all .2s;}
+.nav-links a:hover{color:var(--orange);text-shadow:0 0 12px var(--glow);}
+
+/* HANGING BULB */
+.bulb-wrap{position:absolute;top:0;right:22%;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:bulbSway 6s ease-in-out infinite;transform-origin:top center;}
+.bulb-cord{width:2px;height:90px;background:linear-gradient(to bottom,rgba(200,150,80,.6),rgba(200,150,80,.1));}
+.bulb{width:52px;height:64px;background:radial-gradient(circle at 38% 32%,#fffbe0,#ffd060 35%,#e07010 75%,#7a3500);border-radius:50% 50% 45% 45%;position:relative;box-shadow:0 0 25px 12px rgba(255,200,60,.45),0 0 70px 35px rgba(212,115,26,.3),0 0 140px 70px rgba(212,115,26,.15),0 0 280px 110px rgba(212,115,26,.07);animation:bulbPulse 3s ease-in-out infinite;}
+.bulb::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:22px;height:10px;background:rgba(140,90,20,.7);border-radius:0 0 5px 5px;}
+.bulb-cone{position:absolute;top:90px;right:calc(22% - 220px);width:440px;height:650px;background:conic-gradient(from 79deg at 50% 0%,transparent 0deg,rgba(255,180,50,.06) 18deg,rgba(212,115,26,.11) 37deg,rgba(255,180,50,.06) 56deg,transparent 75deg);pointer-events:none;animation:bulbPulse 3s ease-in-out infinite;}
+@keyframes bulbSway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+@keyframes bulbPulse{0%,100%{opacity:.8;}50%{opacity:1;}}
+
+/* AMBIENT */
+.amb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);}
+.amb1{width:500px;height:500px;background:radial-gradient(circle,rgba(212,115,26,.2) 0%,transparent 70%);right:-80px;top:5%;animation:ambF 9s ease-in-out infinite;}
+.amb2{width:350px;height:350px;background:radial-gradient(circle,rgba(180,80,20,.15) 0%,transparent 70%);left:5%;bottom:10%;animation:ambF 12s ease-in-out infinite reverse;}
+@keyframes ambF{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-30px) scale(1.1);}}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 4rem 4rem;position:relative;overflow:hidden;gap:3rem;background:radial-gradient(ellipse 80% 60% at 75% 40%,rgba(212,115,26,.18) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(100,40,0,.15) 0%,transparent 60%),var(--dark);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;z-index:2;}
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeIn 1s .5s forwards;}
+.hero-shop-frame{width:100%;max-width:520px;border:2px solid rgba(212,115,26,.35);border-radius:4px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(212,115,26,.1),0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(212,115,26,.12),8px 8px 0 rgba(80,30,0,.4),14px 14px 0 rgba(40,10,0,.3);transform:perspective(900px) rotateY(-4deg) rotateX(2deg);transition:transform .6s ease;}
+.hero-shop-frame:hover{transform:perspective(900px) rotateY(0deg) rotateX(0deg);}
+.hero-tag{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--orange);letter-spacing:1px;margin-bottom:1rem;opacity:0;animation:fadeUp .6s .2s forwards;text-shadow:0 0 20px var(--glow);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,10rem);line-height:.88;letter-spacing:-2px;opacity:0;animation:fadeUp .7s .4s forwards;color:var(--cream);text-shadow:3px 3px 0 rgba(180,90,10,.8),6px 6px 0 rgba(120,50,5,.6),10px 10px 0 rgba(60,20,0,.4),14px 14px 24px rgba(0,0,0,.7);}
+.hero-title span{display:block;color:var(--orange);text-shadow:3px 3px 0 rgba(140,60,5,.9),6px 6px 0 rgba(80,30,0,.7),10px 10px 0 rgba(40,10,0,.5),0 0 40px rgba(212,115,26,.4),0 0 80px rgba(212,115,26,.2),14px 14px 24px rgba(0,0,0,.8);}
+.hero-sub{margin-top:2rem;font-size:1rem;color:var(--muted);max-width:420px;line-height:1.8;opacity:0;animation:fadeUp .7s .7s forwards;}
+.hero-cta{margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .9s forwards;}
+
+/* 3D BUTTONS */
+.btn-primary{background:linear-gradient(145deg,#f09030,#c06010);color:var(--dark);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;padding:.9rem 2.5rem;border:none;cursor:pointer;text-decoration:none;display:inline-block;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:all .15s ease;box-shadow:4px 4px 0 #6b3000,8px 8px 0 #3d1a00,0 10px 30px rgba(212,115,26,.4),0 0 40px rgba(212,115,26,.2);}
+.btn-primary:hover{background:linear-gradient(145deg,#ffaa50,#e07020);transform:translateY(-3px) translateX(-2px);box-shadow:7px 7px 0 #6b3000,12px 12px 0 #3d1a00,0 15px 40px rgba(212,115,26,.5);}
+.btn-primary:active{transform:translateY(2px) translateX(2px);box-shadow:1px 1px 0 #6b3000,0 4px 15px rgba(212,115,26,.3);}
+.btn-outline{background:transparent;color:var(--cream);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;padding:.9rem 2.5rem;border:2px solid rgba(255,245,225,.5);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;box-shadow:3px 3px 0 rgba(255,245,225,.1);}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);box-shadow:4px 4px 0 rgba(212,115,26,.3),0 0 25px rgba(212,115,26,.2);transform:translateY(-2px);}
+
+/* BADGE */
+.hero-badge{position:absolute;right:3%;bottom:8%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f0a040,#c06010 60%,#7a3800);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;color:var(--dark);font-size:.9rem;letter-spacing:1px;text-align:center;line-height:1.2;border:3px dashed rgba(0,0,0,.3);opacity:0;animation:fadeIn 1s 1.2s forwards,spin 25s 1.2s linear infinite;box-shadow:0 0 0 6px rgba(212,115,26,.2),0 0 40px rgba(212,115,26,.5),0 0 80px rgba(212,115,26,.25),inset 0 -6px 20px rgba(0,0,0,.3),inset 0 6px 15px rgba(255,220,120,.3);z-index:3;}
+.hero-badge .big{font-size:1.6rem;display:block;line-height:1;}
+
+/* STEAM */
+.steam-lines{position:absolute;right:18%;top:22%;display:flex;gap:14px;opacity:0;animation:fadeIn 1s 1.5s forwards;}
+.steam-line{width:3px;border-radius:3px;background:linear-gradient(to top,var(--orange),rgba(255,200,80,.3),transparent);animation:steamRise 2.2s infinite ease-in-out;box-shadow:0 0 8px rgba(212,115,26,.5);}
+.steam-line:nth-child(1){height:90px;}
+.steam-line:nth-child(2){animation-delay:.5s;height:110px;}
+.steam-line:nth-child(3){animation-delay:1s;height:70px;}
+@keyframes steamRise{0%,100%{transform:translateY(0) scaleX(1);opacity:.9;}50%{transform:translateY(-30px) scaleX(.3);opacity:.1;}}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,#b05010,var(--orange),#e08030,var(--orange),#b05010);padding:.75rem 0;border-top:2px solid rgba(255,220,120,.3);border-bottom:2px solid rgba(0,0,0,.4);box-shadow:0 4px 30px rgba(212,115,26,.4),0 -4px 20px rgba(212,115,26,.2);position:relative;}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+.ticker-wrap::before{left:0;background:linear-gradient(to right,var(--dark),transparent);}
+.ticker-wrap::after{right:0;background:linear-gradient(to left,var(--dark),transparent);}
+.ticker{display:flex;white-space:nowrap;animation:tickerMove 22s linear infinite;}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--dark);padding:0 3rem;}
+.ticker-item::after{content:'★';margin-left:3rem;}
+@keyframes tickerMove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:1rem;padding:.5rem 4rem;}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,115,26,.5),transparent);box-shadow:0 0 6px rgba(212,115,26,.3);}
+.divider-text{font-family:'Caveat',cursive;color:var(--orange);font-size:1.2rem;white-space:nowrap;text-shadow:0 0 15px var(--glow);}
+
+/* SECTION HEADING */
+.section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);letter-spacing:2px;line-height:1;text-shadow:3px 3px 0 rgba(120,50,5,.7),7px 7px 0 rgba(60,20,0,.5),10px 10px 16px rgba(0,0,0,.6);}
+.section-heading span{color:var(--orange);text-shadow:3px 3px 0 rgba(100,40,0,.8),7px 7px 0 rgba(50,15,0,.6),0 0 30px rgba(212,115,26,.35),10px 10px 16px rgba(0,0,0,.6);}
+
+/* MENU */
+#menu{padding:5rem 4rem;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(212,115,26,.08) 0%,transparent 70%),var(--dark);position:relative;}
+#menu::before{content:'MENU';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:20rem;color:rgba(212,115,26,.025);right:-2rem;top:-3rem;line-height:1;pointer-events:none;letter-spacing:10px;}
+.menu-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.menu-sub{color:var(--muted);font-size:.88rem;letter-spacing:1px;max-width:260px;line-height:1.7;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;perspective:1200px;}
+
+.menu-item{background:linear-gradient(145deg,#2a1206,#1e0d04);padding:2rem;display:flex;flex-direction:column;gap:.5rem;border:1px solid rgba(212,115,26,.18);transition:all .35s cubic-bezier(.23,1,.32,1);cursor:default;position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 4px 15px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,200,100,.05);}
+.menu-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,200,80,.07) 0%,transparent 50%);pointer-events:none;}
+.menu-item::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,115,26,.12) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;}
+.menu-item:hover::after{opacity:1;}
+.menu-item-emoji{font-size:2.8rem;margin-bottom:.5rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));}
+.menu-item-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--cream);line-height:1;text-shadow:2px 2px 0 rgba(80,30,0,.6),4px 4px 8px rgba(0,0,0,.5);}
+.menu-item-desc{color:var(--muted);font-size:.82rem;line-height:1.7;flex:1;}
+.menu-item-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,245,225,.07);}
+.menu-price{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--orange);letter-spacing:1px;text-shadow:2px 2px 0 rgba(100,40,0,.6),0 0 20px rgba(212,115,26,.3);}
+.menu-tag{background:rgba(212,115,26,.12);color:var(--orange);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;padding:.3rem .9rem;border:1px solid rgba(212,115,26,.25);box-shadow:0 0 10px rgba(212,115,26,.1);}
+
+/* ABOUT */
+#about{padding:5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:radial-gradient(ellipse 60% 70% at 10% 50%,rgba(100,40,10,.15) 0%,transparent 60%),var(--brown);position:relative;overflow:hidden;}
+.about-visual{position:relative;height:440px;perspective:800px;}
+.about-box{position:absolute;border:1.5px solid rgba(212,115,26,.4);}
+.about-box-main{inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem;background:linear-gradient(to top,rgba(10,4,0,.97) 25%,rgba(10,4,0,.5) 60%,rgba(60,30,5,.15));transform:rotateY(4deg) rotateX(2deg);box-shadow:-8px 8px 30px rgba(0,0,0,.7),0 0 0 1px rgba(212,115,26,.1),inset 0 0 60px rgba(212,115,26,.05);}
+.about-box-main::before{content:'';position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(to bottom,rgba(212,115,26,.08),transparent);pointer-events:none;}
+.about-box-quote{top:20px;right:-40px;width:210px;background:linear-gradient(145deg,#d4731a,#a85010);color:var(--dark);font-family:'Caveat',cursive;font-size:1.15rem;line-height:1.5;text-align:center;padding:1.5rem;border:none;transform:rotateZ(3deg) rotateY(-5deg);box-shadow:6px 6px 0 rgba(80,30,0,.6),10px 10px 25px rgba(0,0,0,.5),0 0 30px rgba(212,115,26,.3);z-index:2;}
+.about-big-text{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:.9;letter-spacing:2px;text-shadow:3px 3px 0 rgba(80,30,0,.5),0 0 30px rgba(212,115,26,.15);}
+.about-big-text small{display:block;font-family:'Noto Sans',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.5rem;}
+.about-desc{color:var(--muted);font-size:.92rem;line-height:1.85;margin-top:1.5rem;}
+.about-stats{display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:.2rem;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);line-height:1;letter-spacing:2px;text-shadow:2px 2px 0 rgba(100,40,0,.7),0 0 25px rgba(212,115,26,.4);}
+.stat-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+
+/* TESTIMONIALS */
+#testimonials{padding:5rem 4rem;background:var(--dark);position:relative;overflow:hidden;}
+#testimonials::before{content:'"';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:35rem;color:rgba(212,115,26,.03);top:-8rem;left:-3rem;line-height:1;pointer-events:none;}
+#testimonials::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:400px;background:conic-gradient(from 75deg at 50% 0%,transparent 0deg,rgba(212,115,26,.06) 15deg,rgba(255,160,40,.1) 30deg,rgba(212,115,26,.06) 45deg,transparent 60deg);pointer-events:none;}
+.testi-header{margin-bottom:3rem;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;perspective:1000px;}
+.testi-card{padding:2rem;background:linear-gradient(145deg,rgba(40,18,5,.95),rgba(20,8,1,.98));border:1px solid rgba(212,115,26,.2);position:relative;overflow:hidden;transition:all .35s cubic-bezier(.23,1,.32,1);transform-style:preserve-3d;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.testi-card::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--orange);position:absolute;top:-.8rem;left:1.5rem;line-height:1;opacity:.25;text-shadow:0 0 20px rgba(212,115,26,.4);}
+.testi-card:hover{border-color:rgba(212,115,26,.55);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(212,115,26,.25),0 0 40px rgba(212,115,26,.12);}
+.testi-text{font-size:.9rem;line-height:1.85;color:rgba(255,245,225,.88);margin-bottom:1.5rem;padding-top:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:.9rem;}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#f09030,#9a4010);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--dark);flex-shrink:0;box-shadow:0 0 15px rgba(212,115,26,.4),0 3px 8px rgba(0,0,0,.4);}
+.testi-name{font-weight:600;font-size:.88rem;color:var(--cream);}
+.testi-location{font-size:.72rem;color:var(--muted);}
+.testi-stars{color:var(--orange);font-size:.85rem;letter-spacing:2px;margin-left:auto;text-shadow:0 0 10px rgba(212,115,26,.5);}
+
+/* CONTACT */
+#contact{padding:5rem 4rem;background:radial-gradient(ellipse 50% 60% at 80% 50%,rgba(80,30,5,.12) 0%,transparent 60%),var(--brown);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.contact-detail{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem;}
+.contact-row{display:flex;align-items:flex-start;gap:1rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,245,225,.06);}
+.contact-icon{width:44px;height:44px;border:1px solid rgba(212,115,26,.35);background:rgba(212,115,26,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;box-shadow:0 0 15px rgba(212,115,26,.08);}
+.contact-label{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem;}
+.contact-value{font-size:.9rem;color:var(--cream);line-height:1.6;}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group label{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.form-group input,.form-group textarea,.form-group select{background:rgba(255,245,225,.03);border:1px solid rgba(212,115,26,.25);border-bottom:2px solid rgba(212,115,26,.4);color:var(--cream);padding:.9rem 1rem;font-family:'Noto Sans',sans-serif;font-size:.9rem;outline:none;transition:all .25s;resize:none;appearance:none;box-shadow:0 4px 15px rgba(0,0,0,.3),inset 0 2px 8px rgba(0,0,0,.2);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(196,168,130,.4);}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(212,115,26,.7);border-bottom-color:var(--orange);box-shadow:0 4px 20px rgba(0,0,0,.4),0 0 0 1px rgba(212,115,26,.2),0 0 20px rgba(212,115,26,.08);background:rgba(212,115,26,.04);}
+.form-group select option{background:var(--brown);}
+.form-group textarea{height:130px;}
+.submit-btn{background:linear-gradient(145deg,#e08020,#a85010);color:var(--dark);border:none;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;padding:1rem 2rem;cursor:pointer;width:100%;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:all .15s;box-shadow:5px 5px 0 #5a2500,9px 9px 0 #2d1000,0 8px 30px rgba(212,115,26,.4);}
+.submit-btn:hover{background:linear-gradient(145deg,#f09030,#c06010);transform:translateY(-3px);box-shadow:8px 8px 0 #5a2500,14px 14px 0 #2d1000,0 15px 40px rgba(212,115,26,.5);}
+.submit-btn:active{transform:translateY(3px);box-shadow:1px 1px 0 #5a2500,0 4px 15px rgba(212,115,26,.3);}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:2px solid rgba(212,115,26,.5);padding:3rem 4rem 2rem;box-shadow:0 -10px 50px rgba(212,115,26,.1);position:relative;}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,200,80,.5),transparent);}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(212,115,26,.15);margin-bottom:2rem;}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);letter-spacing:4px;line-height:1;text-shadow:3px 3px 0 rgba(100,40,0,.7),6px 6px 0 rgba(50,15,0,.5),0 0 30px rgba(212,115,26,.4);}
+.footer-brand .tagline{font-family:'Caveat',cursive;color:var(--muted);font-size:1rem;margin-top:.3rem;}
+.footer-links{display:flex;flex-direction:column;gap:.6rem;}
+.footer-links h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--orange);margin-bottom:.4rem;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;}
+.footer-links a:hover{color:var(--cream);}
+.footer-hours h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--orange);margin-bottom:.8rem;}
+.hours-row{display:flex;justify-content:space-between;gap:2rem;font-size:.82rem;color:var(--muted);margin-bottom:.4rem;}
+.hours-row .open{color:var(--light-orange);font-weight:600;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.75rem;color:rgba(196,168,130,.45);}
+.footer-socials{display:flex;gap:.8rem;}
+.social-btn{width:38px;height:38px;border:1px solid rgba(212,115,26,.3);background:rgba(212,115,26,.06);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:700;transition:all .2s;box-shadow:2px 2px 0 rgba(0,0,0,.3);}
+.social-btn:hover{border-color:var(--orange);color:var(--orange);box-shadow:3px 3px 0 rgba(100,40,0,.4),0 0 20px rgba(212,115,26,.2);transform:translateY(-2px);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+
+  /* HERO */
+  #hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;gap:0;min-height:auto;text-align:center;}
+  .hero-right{order:-1;margin-bottom:1.5rem;}
+  .hero-shop-frame{transform:none;max-width:100%;}
+  .hero-left{order:1;align-items:center;}
+  .hero-tag{text-align:center;}
+  .hero-title{text-align:center;}
+  .hero-sub{text-align:center;margin-left:auto;margin-right:auto;}
+  .hero-cta{justify-content:center;}
+
+  /* MENU */
+  #menu{padding:3rem 1.5rem;}
+  .menu-header{flex-direction:column;align-items:center;text-align:center;}
+  .menu-sub{text-align:center;max-width:100%;}
+  .section-heading{text-align:center;}
+  .menu-item{text-align:center;align-items:center;}
+  .menu-item-footer{justify-content:center;gap:1rem;}
+
+  /* DIVIDER */
+  .divider{padding:.5rem 1.5rem;}
+
+  /* ABOUT */
+  #about{grid-template-columns:1fr;padding:3rem 1.5rem;text-align:center;}
+  .about-visual{height:260px;}
+  .about-box-quote{display:none;}
+  .about-content{text-align:center;}
+  .about-desc{text-align:center;}
+  .about-stats{justify-content:center;}
+  .stat{align-items:center;}
+
+  /* TESTIMONIALS */
+  #testimonials{padding:3rem 1.5rem;}
+  .testi-header{text-align:center;}
+  .testi-card{text-align:center;}
+  .testi-author{flex-direction:column;align-items:center;text-align:center;}
+  .testi-stars{margin-left:0;margin-top:.3rem;}
+
+  /* CONTACT */
+  #contact{padding:3rem 1.5rem;}
+  .contact-wrap{grid-template-columns:1fr;gap:2rem;}
+  .contact-info{text-align:center;}
+  .contact-detail{align-items:center;}
+  .contact-row{flex-direction:column;align-items:center;text-align:center;}
+  .form-row{grid-template-columns:1fr;}
+  .form-group label{text-align:center;}
+
+  /* FOOTER */
+  footer{padding:2rem 1.5rem;text-align:center;}
+  .footer-top{flex-direction:column;align-items:center;}
+  .footer-brand{text-align:center;}
+  .footer-links{align-items:center;}
+  .footer-hours{text-align:center;}
+  .hours-row{justify-content:center;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .footer-socials{justify-content:center;}
+
+  .hero-badge,.steam-lines,.bulb-wrap,.bulb-cone{display:none;}
+  body{cursor:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="coffee-cursor">
+<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+  <defs>
+    <radialGradient id="cupGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f0a040"/>
+      <stop offset="60%" stop-color="#c06010"/>
+      <stop offset="100%" stop-color="#7a3800"/>
+    </radialGradient>
+    <radialGradient id="teaGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#b05820"/>
+      <stop offset="100%" stop-color="#7a3008"/>
+    </radialGradient>
+  </defs>
+  <!-- Saucer -->
+  <ellipse cx="22" cy="38" rx="14" ry="4" fill="#a06020" opacity=".85"/>
+  <ellipse cx="22" cy="37" rx="12" ry="3" fill="#c07828" opacity=".7"/>
+  <!-- Cup body -->
+  <path d="M10,18 L12,36 Q22,39 32,36 L34,18 Z" fill="url(#cupGrad)"/>
+  <!-- Cup top rim -->
+  <ellipse cx="22" cy="18" rx="12" ry="4" fill="#e08030"/>
+  <ellipse cx="22" cy="18" rx="10" ry="3" fill="#f0a040"/>
+  <!-- Tea liquid inside -->
+  <ellipse cx="22" cy="18" rx="9" ry="2.5" fill="url(#teaGrad)" opacity=".9"/>
+  <!-- Cup highlight -->
+  <path d="M13,20 Q14,28 15,34" stroke="rgba(255,220,120,.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Handle -->
+  <path d="M33,22 Q41,22 41,28 Q41,34 33,34" stroke="#c07020" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M33,23 Q39,23 39,28 Q39,33 33,33" stroke="rgba(255,200,80,.2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Steam wisps -->
+  <g class="cup-steam" opacity=".8">
+    <path d="M17,14 Q15,9 17,5 Q19,1 17,0" stroke="#ffb840" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M22,13 Q20,8 22,4 Q24,0 22,0" stroke="#ffd060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M27,14 Q25,9 27,5 Q29,1 27,0" stroke="#ffb840" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+
+<!-- HANGING BULB LIGHT -->
+<div class="bulb-wrap">
+  <div class="bulb-cord"></div>
+  <div class="bulb"></div>
+</div>
+<div class="bulb-cone"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">☕ Chai Sutta</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="amb amb1"></div>
+  <div class="amb amb2"></div>
+
+  <!-- LEFT: TEXT -->
+  <div class="hero-left">
+    <div class="hero-tag">☕ Est. 2018 · Desi Tapri · Asli Wali Chai</div>
+    <h1 class="hero-title">CHAI<span>SUTTA</span></h1>
+    <p class="hero-sub">No AC. No fancy mugs. Just the real wali chai — served hot, strong, and straight from the tapri. Baith, pee, aur chill maar.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Dekh Menu →</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: TAPRI SHOP SVG ILLUSTRATION -->
+  <div class="hero-right">
+    <div class="hero-shop-frame">
+<svg viewBox="0 0 520 620" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;">
+  <defs>
+    <radialGradient id="skyGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a0f00"/>
+      <stop offset="100%" stop-color="#0a0400"/>
+    </radialGradient>
+    <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c0" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ffb830" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#d4621a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" stop-color="rgba(255,200,60,.25)"/>
+      <stop offset="100%" stop-color="rgba(255,150,20,0)"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b3510"/>
+      <stop offset="50%" stop-color="#5a2a0a"/>
+      <stop offset="100%" stop-color="#3d1c06"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b4513"/>
+      <stop offset="100%" stop-color="#5a2c08"/>
+    </linearGradient>
+    <linearGradient id="counterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7a3e14"/>
+      <stop offset="100%" stop-color="#4a2208"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a2510"/>
+      <stop offset="100%" stop-color="#2e1508"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect width="520" height="620" rx="3"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+  <!-- SKY/BG -->
+  <rect width="520" height="620" fill="url(#skyGrad)"/>
+
+  <!-- AMBIENT WARM GLOW from bulb -->
+  <ellipse cx="260" cy="120" rx="220" ry="180" fill="url(#lampGlow)" opacity=".8"/>
+
+  <!-- STARS -->
+  <circle cx="40" cy="30" r="1.2" fill="#fff8e1" opacity=".7"/>
+  <circle cx="80" cy="15" r=".8" fill="#fff8e1" opacity=".5"/>
+  <circle cx="150" cy="25" r="1" fill="#fff8e1" opacity=".6"/>
+  <circle cx="380" cy="18" r="1.3" fill="#fff8e1" opacity=".8"/>
+  <circle cx="450" cy="35" r=".9" fill="#fff8e1" opacity=".5"/>
+  <circle cx="490" cy="12" r="1.1" fill="#fff8e1" opacity=".7"/>
+  <circle cx="30" cy="60" r=".7" fill="#fff8e1" opacity=".4"/>
+  <circle cx="500" cy="55" r=".8" fill="#fff8e1" opacity=".5"/>
+
+  <!-- STRING LIGHTS ROPE -->
+  <path d="M20,80 Q80,70 140,80 Q200,90 260,78 Q320,66 380,78 Q440,90 500,80" stroke="#a07030" stroke-width="1.5" fill="none" opacity=".6"/>
+
+  <!-- STRING LIGHT BULBS -->
+  <g filter="url(#glow)">
+    <ellipse cx="60" cy="84" rx="5" ry="7" fill="#fff5a0" opacity=".95"/>
+    <ellipse cx="60" cy="84" rx="8" ry="10" fill="#ffcc40" opacity=".2"/>
+    <ellipse cx="140" cy="84" rx="5" ry="7" fill="#fff5a0" opacity=".9"/>
+    <ellipse cx="220" cy="82" rx="5" ry="7" fill="#ffd060" opacity=".95"/>
+    <ellipse cx="300" cy="80" rx="5" ry="7" fill="#fff5a0" opacity=".9"/>
+    <ellipse cx="380" cy="82" rx="5" ry="7" fill="#ffd060" opacity=".95"/>
+    <ellipse cx="460" cy="84" rx="5" ry="7" fill="#fff5a0" opacity=".9"/>
+  </g>
+  <!-- Tiny stems for bulbs -->
+  <line x1="60" y1="80" x2="60" y2="76" stroke="#a07030" stroke-width="1.2"/>
+  <line x1="140" y1="80" x2="140" y2="74" stroke="#a07030" stroke-width="1.2"/>
+  <line x1="220" y1="78" x2="220" y2="72" stroke="#a07030" stroke-width="1.2"/>
+  <line x1="300" y1="76" x2="300" y2="70" stroke="#a07030" stroke-width="1.2"/>
+  <line x1="380" y1="78" x2="380" y2="72" stroke="#a07030" stroke-width="1.2"/>
+  <line x1="460" y1="80" x2="460" y2="74" stroke="#a07030" stroke-width="1.2"/>
+
+  <!-- MAIN HANGING BULB (center, overhead) -->
+  <line x1="260" y1="0" x2="260" y2="72" stroke="#c8a050" stroke-width="2" opacity=".7"/>
+  <ellipse cx="260" cy="72" rx="3" ry="3" fill="#c8a050"/>
+  <ellipse cx="260" cy="90" rx="16" ry="20" fill="url(#bulbGlow)" filter="url(#softglow)"/>
+  <ellipse cx="260" cy="90" rx="11" ry="14" fill="#fffbe0"/>
+  <ellipse cx="260" cy="90" rx="7" ry="9" fill="white"/>
+  <rect x="254" y="102" width="12" height="7" rx="2" fill="#c8a050"/>
+  <!-- Bulb glow cone -->
+  <polygon points="200,110 320,110 380,250 140,250" fill="rgba(255,200,50,.04)"/>
+  <polygon points="220,110 300,110 340,200 180,200" fill="rgba(255,200,50,.05)"/>
+
+  <!-- SHOP ROOF / TARPAULIN -->
+  <polygon points="30,130 490,130 510,160 10,160" fill="url(#roofGrad)"/>
+  <polygon points="30,130 490,130 510,160 10,160" fill="rgba(255,150,40,.06)"/>
+  <!-- Roof stripes/texture -->
+  <line x1="80" y1="131" x2="70" y2="159" stroke="rgba(0,0,0,.15)" stroke-width="18"/>
+  <line x1="160" y1="131" x2="150" y2="159" stroke="rgba(0,0,0,.15)" stroke-width="18"/>
+  <line x1="240" y1="131" x2="230" y2="159" stroke="rgba(0,0,0,.15)" stroke-width="18"/>
+  <line x1="320" y1="131" x2="310" y2="159" stroke="rgba(0,0,0,.15)" stroke-width="18"/>
+  <line x1="400" y1="131" x2="390" y2="159" stroke="rgba(0,0,0,.15)" stroke-width="18"/>
+  <!-- Roof front edge highlight -->
+  <line x1="10" y1="160" x2="510" y2="160" stroke="#d4731a" stroke-width="2.5" opacity=".7"/>
+  <!-- Hanging cloth fringe -->
+  <g fill="#c06010" opacity=".8">
+    <polygon points="10,160 30,160 20,178"/>
+    <polygon points="40,160 60,160 50,178"/>
+    <polygon points="70,160 90,160 80,178"/>
+    <polygon points="100,160 120,160 110,178"/>
+    <polygon points="130,160 150,160 140,178"/>
+    <polygon points="160,160 180,160 170,178"/>
+    <polygon points="190,160 210,160 200,178"/>
+    <polygon points="220,160 240,160 230,178"/>
+    <polygon points="250,160 270,160 260,178"/>
+    <polygon points="280,160 300,160 290,178"/>
+    <polygon points="310,160 330,160 320,178"/>
+    <polygon points="340,160 360,160 350,178"/>
+    <polygon points="370,160 390,160 380,178"/>
+    <polygon points="400,160 420,160 410,178"/>
+    <polygon points="430,160 450,160 440,178"/>
+    <polygon points="460,160 480,160 470,178"/>
+    <polygon points="490,160 510,160 500,178"/>
+  </g>
+
+  <!-- BACK WALL -->
+  <rect x="30" y="160" width="460" height="290" fill="url(#wallGrad)"/>
+  <!-- Wall texture lines -->
+  <line x1="30" y1="200" x2="490" y2="200" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+  <line x1="30" y1="240" x2="490" y2="240" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+  <line x1="30" y1="280" x2="490" y2="280" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+  <line x1="30" y1="320" x2="490" y2="320" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+
+  <!-- SIGN BOARD -->
+  <rect x="120" y="168" width="280" height="55" rx="3" fill="#2a1005"/>
+  <rect x="120" y="168" width="280" height="55" rx="3" fill="none" stroke="#d4731a" stroke-width="2.5"/>
+  <rect x="124" y="172" width="272" height="47" rx="2" fill="none" stroke="rgba(212,115,26,.3)" stroke-width="1"/>
+  <!-- Sign glow -->
+  <rect x="120" y="168" width="280" height="55" rx="3" fill="rgba(212,115,26,.05)"/>
+  <text x="260" y="202" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#d4731a" letter-spacing="6" filter="url(#glow)">CHAI SUTTA</text>
+  <text x="260" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="rgba(255,245,225,.6)" letter-spacing="3">ASLI WALI CHAI · EST. 2018</text>
+
+  <!-- SHELVES ON WALL (behind counter) -->
+  <!-- Top shelf -->
+  <rect x="50" y="232" width="180" height="8" rx="2" fill="#6b3510"/>
+  <rect x="50" y="232" width="180" height="3" rx="1" fill="rgba(255,200,100,.12)"/>
+  <!-- Shelf supports -->
+  <rect x="55" y="232" width="6" height="28" rx="1" fill="#4a2208"/>
+  <rect x="218" y="232" width="6" height="28" rx="1" fill="#4a2208"/>
+
+  <!-- Jars on top shelf -->
+  <!-- Adrak jar -->
+  <rect x="60" y="210" width="22" height="25" rx="4" fill="#8B6914"/>
+  <rect x="60" y="210" width="22" height="8" rx="4" fill="#a07820"/>
+  <rect x="63" y="207" width="16" height="6" rx="2" fill="#6b5010"/>
+  <text x="71" y="226" text-anchor="middle" font-size="5" fill="#fff8e1" font-family="sans-serif">ADRAK</text>
+
+  <!-- Elaichi jar -->
+  <rect x="90" y="212" width="20" height="22" rx="4" fill="#2d6b2d"/>
+  <rect x="90" y="212" width="20" height="7" rx="4" fill="#3a8a3a"/>
+  <rect x="93" y="209" width="14" height="5" rx="2" fill="#1e4a1e"/>
+  <text x="100" y="227" text-anchor="middle" font-size="5" fill="#c8ffc8" font-family="sans-serif">ELAICHI</text>
+
+  <!-- Masala jar -->
+  <rect x="118" y="209" width="24" height="26" rx="4" fill="#8b3010"/>
+  <rect x="118" y="209" width="24" height="8" rx="4" fill="#aa4010"/>
+  <rect x="121" y="206" width="18" height="6" rx="2" fill="#6b2008"/>
+  <text x="130" y="225" text-anchor="middle" font-size="5" fill="#ffd0b0" font-family="sans-serif">MASALA</text>
+
+  <!-- Chini dabba -->
+  <rect x="150" y="213" width="20" height="22" rx="3" fill="#c8b060"/>
+  <rect x="150" y="213" width="20" height="6" rx="3" fill="#e0c878"/>
+  <rect x="152" y="210" width="16" height="5" rx="2" fill="#a09040"/>
+  <text x="160" y="227" text-anchor="middle" font-size="5" fill="#2a1005" font-family="sans-serif">CHINI</text>
+
+  <!-- Right shelf -->
+  <rect x="290" y="232" width="180" height="8" rx="2" fill="#6b3510"/>
+  <rect x="290" y="232" width="180" height="3" rx="1" fill="rgba(255,200,100,.12)"/>
+  <rect x="295" y="232" width="6" height="28" rx="1" fill="#4a2208"/>
+  <rect x="458" y="232" width="6" height="28" rx="1" fill="#4a2208"/>
+
+  <!-- Kettles / degchi on right shelf -->
+  <!-- Big degchi -->
+  <ellipse cx="330" cy="220" rx="28" ry="14" fill="#7a6040"/>
+  <rect x="302" y="214" width="56" height="14" rx="3" fill="#8a7050"/>
+  <ellipse cx="330" cy="214" rx="28" ry="5" fill="#9a8060"/>
+  <ellipse cx="330" cy="214" rx="15" ry="3" fill="#b09070"/>
+  <!-- handles -->
+  <rect x="298" y="216" width="8" height="6" rx="2" fill="#6a5030"/>
+  <rect x="354" y="216" width="8" height="6" rx="2" fill="#6a5030"/>
+
+  <!-- Small glasses row -->
+  <g fill="#d4c8b0" opacity=".85">
+    <rect x="375" y="214" width="10" height="14" rx="2"/>
+    <rect x="390" y="214" width="10" height="14" rx="2"/>
+    <rect x="405" y="214" width="10" height="14" rx="2"/>
+    <rect x="420" y="214" width="10" height="14" rx="2"/>
+    <rect x="435" y="214" width="10" height="14" rx="2"/>
+  </g>
+  <!-- Tea in glasses -->
+  <g fill="#c07030" opacity=".6">
+    <rect x="376" y="218" width="8" height="9" rx="1"/>
+    <rect x="391" y="220" width="8" height="7" rx="1"/>
+    <rect x="406" y="217" width="8" height="10" rx="1"/>
+    <rect x="421" y="219" width="8" height="8" rx="1"/>
+    <rect x="436" y="216" width="8" height="11" rx="1"/>
+  </g>
+
+  <!-- HANGING UTENSILS (center wall area) -->
+  <!-- Hooks bar -->
+  <rect x="200" y="242" width="120" height="4" rx="2" fill="#5a2a08"/>
+  <!-- Ladle 1 -->
+  <line x1="220" y1="246" x2="218" y2="272" stroke="#a08050" stroke-width="2.5"/>
+  <ellipse cx="216" cy="276" rx="6" ry="4" fill="#9a7848"/>
+  <!-- Ladle 2 -->
+  <line x1="248" y1="246" x2="246" y2="268" stroke="#a08050" stroke-width="2.5"/>
+  <circle cx="244" cy="272" r="5" fill="#9a7848"/>
+  <!-- Strainer -->
+  <line x1="278" y1="246" x2="278" y2="266" stroke="#a08050" stroke-width="2.5"/>
+  <ellipse cx="278" cy="272" rx="8" ry="5" fill="none" stroke="#9a7848" stroke-width="2"/>
+  <line x1="270" y1="270" x2="286" y2="270" stroke="#9a7848" stroke-width=".8"/>
+  <line x1="271" y1="273" x2="285" y2="273" stroke="#9a7848" stroke-width=".8"/>
+  <line x1="274" y1="267" x2="282" y2="277" stroke="#9a7848" stroke-width=".8"/>
+  <line x1="282" y1="267" x2="274" y2="277" stroke="#9a7848" stroke-width=".8"/>
+  <!-- Tong -->
+  <line x1="308" y1="246" x2="305" y2="270" stroke="#a08050" stroke-width="2"/>
+  <line x1="308" y1="246" x2="311" y2="270" stroke="#a08050" stroke-width="2"/>
+  <ellipse cx="305" cy="272" rx="4" ry="3" fill="#9a7848"/>
+  <ellipse cx="311" cy="272" rx="4" ry="3" fill="#9a7848"/>
+
+  <!-- STOVE AREA (on counter) -->
+  <!-- Counter top -->
+  <rect x="30" y="370" width="460" height="85" rx="0" fill="url(#counterGrad)"/>
+  <rect x="30" y="370" width="460" height="5" fill="rgba(255,200,100,.1)"/>
+  <!-- Counter front panel -->
+  <rect x="30" y="455" width="460" height="110" fill="url(#woodGrad)"/>
+  <!-- Wood panel lines -->
+  <line x1="30" y1="480" x2="490" y2="480" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>
+  <line x1="30" y1="510" x2="490" y2="510" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>
+  <line x1="30" y1="540" x2="490" y2="540" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <!-- Counter edge highlight -->
+  <rect x="30" y="370" width="460" height="2" fill="rgba(255,220,140,.2)"/>
+  <line x1="30" y1="455" x2="490" y2="455" stroke="rgba(0,0,0,.4)" stroke-width="2"/>
+
+  <!-- GAS STOVE (left side of counter) -->
+  <!-- Stove body -->
+  <rect x="55" y="345" width="140" height="28" rx="4" fill="#2a2a2a"/>
+  <rect x="55" y="345" width="140" height="28" rx="4" fill="none" stroke="#444" stroke-width="1"/>
+  <!-- Burner rings -->
+  <circle cx="105" cy="359" r="20" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+  <circle cx="105" cy="359" r="14" fill="#222" stroke="#444" stroke-width="1"/>
+  <circle cx="105" cy="359" r="8" fill="#2a2020" stroke="#555" stroke-width=".8"/>
+  <!-- Burner center -->
+  <circle cx="105" cy="359" r="4" fill="#1a1010"/>
+  <!-- Gas knobs -->
+  <circle cx="165" cy="352" r="5" fill="#555"/>
+  <circle cx="182" cy="352" r="5" fill="#555"/>
+  <circle cx="165" cy="365" r="5" fill="#555"/>
+
+  <!-- FLAME under degchi -->
+  <g filter="url(#glow)">
+    <ellipse cx="105" cy="358" rx="12" ry="5" fill="#ff8010" opacity=".7"/>
+    <polygon points="96,355 100,340 104,352 108,338 112,352 116,343 112,356" fill="#ff6000" opacity=".9"/>
+    <polygon points="98,356 102,344 106,353 110,342 113,354" fill="#ffa030" opacity=".8"/>
+    <polygon points="100,356 104,347 108,354 112,347" fill="#ffcc40" opacity=".9"/>
+    <ellipse cx="105" cy="356" rx="6" ry="3" fill="#ffee80" opacity=".6"/>
+  </g>
+
+  <!-- MAIN CHAI DEGCHI (on stove) -->
+  <ellipse cx="105" cy="340" rx="42" ry="12" fill="#6a5030"/>
+  <rect x="63" y="300" width="84" height="42" rx="5" fill="#7a6040"/>
+  <rect x="63" y="300" width="84" height="8" rx="4" fill="#8a7050"/>
+  <ellipse cx="105" cy="300" rx="42" ry="8" fill="#9a8060"/>
+  <ellipse cx="105" cy="300" rx="28" ry="5" fill="#b09070"/>
+  <!-- Chai liquid (dark brown) showing inside -->
+  <ellipse cx="105" cy="300" rx="25" ry="4" fill="#5a2a08" opacity=".7"/>
+  <!-- Steam from degchi -->
+  <g opacity=".7" filter="url(#glow)">
+    <path d="M95,296 Q91,285 95,275 Q99,265 95,255" stroke="#ff9a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M105,294 Q101,282 105,270 Q109,258 105,248" stroke="#ffb850" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M115,296 Q111,284 115,274 Q119,264 115,254" stroke="#ff9a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Degchi handle -->
+  <rect x="145" y="316" width="16" height="6" rx="3" fill="#5a3a18"/>
+  <rect x="147" y="318" width="12" height="3" rx="1" fill="rgba(255,200,100,.15)"/>
+
+  <!-- SMALL POT (milk/water) -->
+  <ellipse cx="210" cy="358" rx="18" ry="5" fill="#5a4828"/>
+  <rect x="192" y="338" width="36" height="22" rx="3" fill="#6a5830"/>
+  <ellipse cx="210" cy="338" rx="18" ry="5" fill="#7a6840"/>
+  <ellipse cx="210" cy="338" rx="10" ry="3" fill="#8a7850"/>
+  <!-- Small pot steam -->
+  <path d="M206,334 Q203,325 206,318" stroke="rgba(255,200,100,.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M214,334 Q211,324 214,316" stroke="rgba(255,200,100,.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Milk/liquid inside -->
+  <ellipse cx="210" cy="338" rx="9" ry="2.5" fill="#f0e8c8" opacity=".5"/>
+
+  <!-- CUTTING CHAI GLASSES on counter -->
+  <g>
+    <!-- Glass 1 with chai -->
+    <rect x="270" y="348" width="18" height="22" rx="2" fill="rgba(200,180,140,.4)" stroke="rgba(220,200,160,.5)" stroke-width="1"/>
+    <rect x="271" y="354" width="16" height="15" rx="1" fill="#b06020" opacity=".8"/>
+    <!-- Saucer -->
+    <ellipse cx="279" cy="371" rx="14" ry="3" fill="#c09060" opacity=".6"/>
+    <!-- Steam from glass -->
+    <path d="M275,348 Q272,340 275,333" stroke="rgba(255,180,60,.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M283,348 Q280,339 283,332" stroke="rgba(255,180,60,.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="300" y="350" width="18" height="20" rx="2" fill="rgba(200,180,140,.4)" stroke="rgba(220,200,160,.5)" stroke-width="1"/>
+    <rect x="301" y="356" width="16" height="13" rx="1" fill="#b06020" opacity=".8"/>
+    <ellipse cx="309" cy="371" rx="14" ry="3" fill="#c09060" opacity=".6"/>
+    <path d="M305,350 Q302,342 305,335" stroke="rgba(255,180,60,.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="330" y="347" width="18" height="23" rx="2" fill="rgba(200,180,140,.4)" stroke="rgba(220,200,160,.5)" stroke-width="1"/>
+    <rect x="331" y="353" width="16" height="16" rx="1" fill="#b06020" opacity=".8"/>
+    <ellipse cx="339" cy="371" rx="14" ry="3" fill="#c09060" opacity=".6"/>
+    <path d="M335,347 Q332,338 335,330" stroke="rgba(255,180,60,.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M343,347 Q340,338 343,330" stroke="rgba(255,180,60,.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- BISCUIT plate -->
+  <ellipse cx="410" cy="368" rx="32" ry="8" fill="#c0a060" opacity=".7"/>
+  <ellipse cx="410" cy="365" rx="30" ry="7" fill="#d0b070" opacity=".8"/>
+  <!-- Parle-G biscuits stacked -->
+  <rect x="388" y="348" width="44" height="8" rx="2" fill="#e8c878"/>
+  <rect x="390" y="342" width="40" height="8" rx="2" fill="#f0d080"/>
+  <rect x="392" y="337" width="36" height="7" rx="2" fill="#e8c878"/>
+  <!-- Biscuit lines -->
+  <line x1="400" y1="342" x2="420" y2="342" stroke="rgba(180,130,20,.4)" stroke-width=".8"/>
+  <line x1="400" y1="348" x2="420" y2="348" stroke="rgba(180,130,20,.4)" stroke-width=".8"/>
+  <text x="410" y="352" text-anchor="middle" font-size="5" fill="rgba(100,60,0,.6)" font-family="sans-serif">PARLE-G</text>
+
+  <!-- CASH BOX (right side) -->
+  <rect x="438" y="340" width="40" height="30" rx="3" fill="#2a1a08"/>
+  <rect x="438" y="340" width="40" height="30" rx="3" fill="none" stroke="#d4731a" stroke-width="1.5"/>
+  <rect x="443" y="347" width="30" height="8" rx="1" fill="#1a0e04"/>
+  <text x="458" y="354" text-anchor="middle" font-size="7" fill="#d4731a" font-family="'Bebas Neue',sans-serif">CASH</text>
+  <circle cx="458" cy="363" r="4" fill="#d4731a" opacity=".6"/>
+
+  <!-- NEWSPAPER on counter -->
+  <rect x="260" y="390" width="90" height="55" rx="1" fill="#f0e8c8" opacity=".8" transform="rotate(-3,305,417)"/>
+  <line x1="265" y1="400" x2="340" y2="398" stroke="rgba(0,0,0,.2)" stroke-width="1.5" transform="rotate(-3,305,417)"/>
+  <line x1="265" y1="408" x2="340" y2="406" stroke="rgba(0,0,0,.15)" stroke-width="1" transform="rotate(-3,305,417)"/>
+  <line x1="265" y1="415" x2="340" y2="413" stroke="rgba(0,0,0,.15)" stroke-width="1" transform="rotate(-3,305,417)"/>
+  <text x="305" y="402" text-anchor="middle" font-size="8" fill="rgba(0,0,0,.5)" font-family="serif" transform="rotate(-3,305,417)">CHAI NEWS</text>
+
+  <!-- FLOOR -->
+  <rect x="0" y="565" width="520" height="55" fill="#200e02"/>
+  <rect x="0" y="562" width="520" height="6" fill="rgba(0,0,0,.5)"/>
+  <!-- Floor tiles -->
+  <g stroke="rgba(255,200,100,.06)" stroke-width="1" fill="none">
+    <line x1="0" y1="575" x2="520" y2="575"/>
+    <line x1="0" y1="590" x2="520" y2="590"/>
+    <line x1="60" y1="565" x2="60" y2="620"/>
+    <line x1="120" y1="565" x2="120" y2="620"/>
+    <line x1="180" y1="565" x2="180" y2="620"/>
+    <line x1="240" y1="565" x2="240" y2="620"/>
+    <line x1="300" y1="565" x2="300" y2="620"/>
+    <line x1="360" y1="565" x2="360" y2="620"/>
+    <line x1="420" y1="565" x2="420" y2="620"/>
+    <line x1="480" y1="565" x2="480" y2="620"/>
+  </g>
+
+  <!-- STOOLS -->
+  <!-- Stool 1 -->
+  <rect x="60" y="510" width="60" height="6" rx="3" fill="#5a2808"/>
+  <rect x="60" y="510" width="60" height="3" rx="2" fill="rgba(255,180,80,.12)"/>
+  <rect x="68" y="516" width="8" height="50" rx="2" fill="#4a2006"/>
+  <rect x="104" y="516" width="8" height="50" rx="2" fill="#4a2006"/>
+  <rect x="62" y="554" width="56" height="4" rx="2" fill="#3a1804"/>
+  <!-- Person sitting (silhouette) -->
+  <ellipse cx="90" cy="498" rx="16" ry="12" fill="#1e0e04"/>
+  <rect x="74" y="498" width="32" height="14" rx="3" fill="#1e0e04"/>
+  <!-- Cup in hand -->
+  <rect x="104" y="502" width="7" height="9" rx="1" fill="#b05818" opacity=".8"/>
+
+  <!-- Stool 2 -->
+  <rect x="200" y="510" width="60" height="6" rx="3" fill="#5a2808"/>
+  <rect x="200" y="510" width="60" height="3" rx="2" fill="rgba(255,180,80,.12)"/>
+  <rect x="208" y="516" width="8" height="50" rx="2" fill="#4a2006"/>
+  <rect x="244" y="516" width="8" height="50" rx="2" fill="#4a2006"/>
+  <rect x="202" y="554" width="56" height="4" rx="2" fill="#3a1804"/>
+  <!-- Person 2 silhouette -->
+  <ellipse cx="230" cy="500" rx="14" ry="10" fill="#1e0e04"/>
+  <rect x="216" y="499" width="28" height="13" rx="3" fill="#1e0e04"/>
+
+  <!-- Stool 3 (empty) -->
+  <rect x="370" y="515" width="55" height="6" rx="3" fill="#5a2808"/>
+  <rect x="378" y="521" width="7" height="46" rx="2" fill="#4a2006"/>
+  <rect x="410" y="521" width="7" height="46" rx="2" fill="#4a2006"/>
+  <rect x="372" y="557" width="51" height="4" rx="2" fill="#3a1804"/>
+
+  <!-- GROUND SHADOW -->
+  <rect x="0" y="560" width="520" height="8" fill="rgba(0,0,0,.5)"/>
+
+  <!-- WARM LIGHT OVERLAY on counter area -->
+  <rect x="30" y="280" width="460" height="200" fill="rgba(212,115,26,.04)" pointer-events="none"/>
+
+  <!-- OPEN sign -->
+  <rect x="58" y="168" width="50" height="26" rx="3" fill="#1a4a1a"/>
+  <rect x="58" y="168" width="50" height="26" rx="3" fill="none" stroke="#2aaa2a" stroke-width="1.5"/>
+  <text x="83" y="185" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="#44ee44" filter="url(#glow)" letter-spacing="2">OPEN</text>
+  <!-- Green blink dot -->
+  <circle cx="68" cy="175" r="3" fill="#44ee44" opacity=".8" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Price tag -->
+  <rect x="408" y="168" width="68" height="28" rx="3" fill="#2a0e00"/>
+  <rect x="408" y="168" width="68" height="28" rx="3" fill="none" stroke="rgba(212,115,26,.6)" stroke-width="1.5"/>
+  <text x="442" y="180" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="10" fill="rgba(255,245,225,.7)" letter-spacing="1">CUTTING</text>
+  <text x="442" y="191" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#d4731a" letter-spacing="1" filter="url(#glow)">₹10 ONLY</text>
+
+  <!-- Counter edge 3D shadow -->
+  <rect x="30" y="453" width="460" height="10" fill="rgba(0,0,0,.4)"/>
+  </g>
+</svg>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="big">₹10</span>Ek Cutting<br>Chai
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">ADRAK WALI CHAI</span><span class="ticker-item">MASALA CUTTING</span><span class="ticker-item">KASHMIRI KAHWA</span><span class="ticker-item">IRANI CHAI</span><span class="ticker-item">TANDOOR PE SUTTA</span><span class="ticker-item">BHAI JALDI LAA</span><span class="ticker-item">ADRAK WALI CHAI</span><span class="ticker-item">MASALA CUTTING</span><span class="ticker-item">KASHMIRI KAHWA</span><span class="ticker-item">IRANI CHAI</span><span class="ticker-item">TANDOOR PE SUTTA</span><span class="ticker-item">BHAI JALDI LAA</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div><h2 class="section-heading">HAMARA<span> MENU</span></h2></div>
+    <p class="menu-sub">Sab kuch fresh. Sab kuch asli. Koi bakwaas nahi.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item reveal"><div class="menu-item-emoji">🍵</div><div class="menu-item-name">CUTTING CHAI</div><p class="menu-item-desc">The OG. Strong, bold, and brewed to perfection in a tiny glass. The kind that fixes everything.</p><div class="menu-item-footer"><span class="menu-price">₹10</span><span class="menu-tag">BESTSELLER</span></div></div>
+    <div class="menu-item reveal"><div class="menu-item-emoji">🫚</div><div class="menu-item-name">ADRAK MASALA</div><p class="menu-item-desc">Loaded with fresh ginger, cardamom, clove, and a hundred year old secret. Your throat will thank you.</p><div class="menu-item-footer"><span class="menu-price">₹15</span><span class="menu-tag">SPICY</span></div></div>
+    <div class="menu-item reveal"><div class="menu-item-emoji">🏔️</div><div class="menu-item-name">KASHMIRI KAHWA</div><p class="menu-item-desc">Saffron, rose petals, dry fruits — floating in green tea. Straight from the valley, bhai.</p><div class="menu-item-footer"><span class="menu-price">₹40</span><span class="menu-tag">PREMIUM</span></div></div>
+    <div class="menu-item reveal"><div class="menu-item-emoji">🥛</div><div class="menu-item-name">IRANI CHAI</div><p class="menu-item-desc">Slow-brewed, full cream, extra thick. The kind they serve in old Hyderabadi dhabas. Alag hi mazaa hai.</p><div class="menu-item-footer"><span class="menu-price">₹30</span><span class="menu-tag">RICH</span></div></div>
+    <div class="menu-item reveal"><div class="menu-item-emoji">❄️</div><div class="menu-item-name">THANDHA MATKA</div><p class="menu-item-desc">Cold chai in a clay cup. Chilled, sweet, slightly earthy. Summer mein yahi chahiye, aur kuch nahi.</p><div class="menu-item-footer"><span class="menu-price">₹25</span><span class="menu-tag">SEASONAL</span></div></div>
+    <div class="menu-item reveal"><div class="menu-item-emoji">🥐</div><div class="menu-item-name">CHAI + BISCUIT COMBO</div><p class="menu-item-desc">Any cutting chai with Parle-G or Britannia Marie. Dipper included. Classic duo — no questions asked.</p><div class="menu-item-footer"><span class="menu-price">₹18</span><span class="menu-tag">COMBO</span></div></div>
+  </div>
+</section>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-text">~ Tapri pe milte hain ~</div><div class="divider-line"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-box about-box-main"><p class="about-big-text"><small>SINCE 2018</small>ASLI<br>TAPRI<br>VIBES</p></div>
+    <div class="about-box about-box-quote">"Yahan chai nahi, yaadein banti hain."</div>
+  </div>
+  <div class="about-content reveal">
+    <h2 class="section-heading">HUMARI<span> KAHANI</span></h2>
+    <p class="about-desc">Chai Sutta started as a plastic chair and a gas stove. No signboard. No branding. Just Suresh bhai and his magic hath. Six years later, we're still that same tapri — just with more chairs and the same chai.</p>
+    <p class="about-desc" style="margin-top:1rem;">Every cup is brewed fresh. No packets. No shortcuts. Adrak katte hain haath se. Masala peesite hain sil-batte pe. Because real chai takes time.</p>
+    <div class="about-stats">
+      <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Years Running</span></div>
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Cups Daily</span></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">Secret Recipe</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-text">~ Log bolte hain ~</div><div class="divider-line"></div></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header reveal"><h2 class="section-heading">KYA BOLTE<span> HAIN LOG</span></h2></div>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><p class="testi-text">Subah uthke pehli chai yahan se nahi mili toh din hi kharab ho jaata hai. Suresh bhai ki chai mein kuch alag hi baat hai. Adrak ekdum perfect.</p><div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rahul Yadav</div><div class="testi-location">Regular since 2019 · Mumbai</div></div><div class="testi-stars">★★★★★</div></div></div>
+    <div class="testi-card reveal"><p class="testi-text">Irani chai pee ke laga Hyderabad aa gaye. Seriously ek dum asli wala taste. Aur ₹30 mein yeh? Yaar dil khush ho gaya.</p><div class="testi-author"><div class="testi-avatar">P</div><div><div class="testi-name">Priya Desai</div><div class="testi-location">College student · Pune</div></div><div class="testi-stars">★★★★★</div></div></div>
+    <div class="testi-card reveal"><p class="testi-text">Chai Sutta pe baith ke din ki shuruat karna ek ritual ban gaya hai. Yeh tapri wali feel — AC se zyada sukoon milta hai yahan.</p><div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Arjun Mehta</div><div class="testi-location">Software Engineer · Bengaluru</div></div><div class="testi-stars">★★★★★</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h2 class="section-heading">AANA<span> HAI?</span></h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:1rem;line-height:1.7;">Drop in anytime. We're always open. Chai always hot.</p>
+      <div class="contact-detail">
+        <div class="contact-row"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">Near Railway Footbridge, Opp. Old Bus Stand<br>Andheri West, Mumbai – 400053</div></div></div>
+        <div class="contact-row"><div class="contact-icon">🕐</div><div><div class="contact-label">Hours</div><div class="contact-value">Mon–Sat: 6:00 AM – 11:00 PM<br>Sunday: 7:00 AM – 10:00 PM</div></div></div>
+        <div class="contact-row"><div class="contact-icon">📞</div><div><div class="contact-label">Call / WhatsApp</div><div class="contact-value">+91 98765 43210</div></div></div>
+        <div class="contact-row"><div class="contact-icon">✉️</div><div><div class="contact-label">Email (rarely check karte hain)</div><div class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e2818a838ba2818a838b9197969683cc8b8c">[email&#160;protected]</a></div></div></div>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Tera Naam *</label><input type="text" placeholder="Suresh, Priya, koi bhi..." required/></div>
+        <div class="form-group"><label>Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="teri@email.com"/></div>
+      <div class="form-group"><label>Kya Poochna Hai?</label><select><option value="">— choose kar —</option><option>Bulk/Catering Order</option><option>Franchise Enquiry</option><option>Feedback / Complaint</option><option>Just Wanted to Say Hi</option><option>Other</option></select></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Bata daal... kya baat karni hai..."></textarea></div>
+      <button type="submit" class="submit-btn">BHEJ DO SANDESH ✉️</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><div class="logo">CHAI SUTTA</div><div class="tagline">☕ Asli wali chai, tapri pe</div></div>
+    <div class="footer-links"><h4>Links</h4><a href="#menu">Menu</a><a href="#about">About</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a></div>
+    <div class="footer-hours"><h4>Timings</h4><div class="hours-row"><span>Mon – Sat</span><span class="open">6AM – 11PM</span></div><div class="hours-row"><span>Sunday</span><span class="open">7AM – 10PM</span></div><div class="hours-row"><span>Status</span><span class="open">🟢 OPEN NOW</span></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Chai Sutta. Bana diya apne haat se.</p>
+    <div class="footer-socials"><a href="#" class="social-btn">IG</a><a href="#" class="social-btn">FB</a><a href="#" class="social-btn">YT</a></div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ── COFFEE CUP CURSOR (mouse + touch) ── */
+const cup=document.getElementById('coffee-cursor');
+let cx=window.innerWidth/2, cy=window.innerHeight/2;
+let tx=cx, ty=cy;
+let rafId;
+
+function moveCup(){
+  cx+=(tx-cx)*.13;
+  cy+=(ty-cy)*.13;
+  cup.style.left=cx+'px';
+  cup.style.top=cy+'px';
+  rafId=requestAnimationFrame(moveCup);
+}
+moveCup();
+
+/* Mouse */
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+
+/* Touch — follows finger on mobile */
+document.addEventListener('touchmove',e=>{
+  const t=e.touches[0];
+  tx=t.clientX; ty=t.clientY;
+},{passive:true});
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  tx=t.clientX; ty=t.clientY;
+  cup.classList.add('hover-big');
+},{passive:true});
+document.addEventListener('touchend',()=>{cup.classList.remove('hover-big');},{passive:true});
+
+/* Hover grow */
+document.querySelectorAll('a,button,.menu-item,.testi-card,.btn-primary,.btn-outline').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cup.classList.add('hover-big'));
+  el.addEventListener('mouseleave',()=>cup.classList.remove('hover-big'));
+});
+
+/* Click tilt */
+document.addEventListener('mousedown',()=>cup.classList.add('clicking'));
+document.addEventListener('mouseup',()=>cup.classList.remove('clicking'));
+
+/* 3D CARD TILT with DYNAMIC LIGHT */
+document.querySelectorAll('.menu-item').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const cx=(e.clientX-r.left)/r.width-.5, cy=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(800px) rotateY(${cx*16}deg) rotateX(${-cy*12}deg) translateZ(16px) scale(1.02)`;
+    card.style.background=`radial-gradient(circle at ${(cx+.5)*100}% ${(cy+.5)*100}%,rgba(255,180,60,.12) 0%,rgba(30,13,1,.98) 55%)`;
+    card.style.borderColor=`rgba(212,115,26,${.2+Math.abs(cx)*.4+Math.abs(cy)*.4})`;
+    card.style.boxShadow=`0 25px 60px rgba(0,0,0,.7),${-cx*20}px ${-cy*15}px 40px rgba(212,115,26,.12),0 0 0 1px rgba(212,115,26,.3)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transition='all .6s cubic-bezier(.23,1,.32,1)';
+    card.style.transform='perspective(800px) rotateY(0) rotateX(0) translateZ(0) scale(1)';
+    card.style.background='linear-gradient(145deg,#2a1206,#1e0d04)';
+    card.style.borderColor='rgba(212,115,26,.18)';
+    card.style.boxShadow='0 4px 15px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,200,100,.05)';
+  });
+  card.addEventListener('mouseenter',()=>{card.style.transition='none';});
+});
+
+document.querySelectorAll('.testi-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const cx=(e.clientX-r.left)/r.width-.5, cy=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(800px) rotateY(${cx*10}deg) rotateX(${-cy*8}deg) translateZ(10px)`;
+    card.style.background=`radial-gradient(circle at ${(cx+.5)*100}% ${(cy+.5)*100}%,rgba(255,160,50,.08) 0%,rgba(20,8,1,.98) 55%)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transition='all .6s cubic-bezier(.23,1,.32,1)';
+    card.style.transform='perspective(800px) rotateY(0) rotateX(0) translateZ(0)';
+    card.style.background='linear-gradient(145deg,rgba(40,18,5,.95),rgba(20,8,1,.98))';
+  });
+  card.addEventListener('mouseenter',()=>{card.style.transition='none';});
+});
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* STAGGERED MENU */
+const mItems=document.querySelectorAll('.menu-item');
+const mObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const i=Array.from(mItems).indexOf(e.target);setTimeout(()=>e.target.classList.add('visible'),i*110);mObs.unobserve(e.target);}});},{threshold:.1});
+mItems.forEach(el=>mObs.observe(el));
+
+/* NAV SHRINK */
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');n.style.padding=window.scrollY>60?'.6rem 3rem':'1rem 3rem';});
+
+/* HERO PARALLAX */
+document.getElementById('hero').addEventListener('mousemove',e=>{
+  const cx=e.clientX/window.innerWidth-.5, cy=e.clientY/window.innerHeight-.5;
+  const ht=document.querySelector('.hero-title');
+  if(ht) ht.style.transform=`translate(${cx*8}px,${cy*5}px)`;
+  const sf=document.querySelector('.hero-shop-frame');
+  if(sf) sf.style.transform=`perspective(900px) rotateY(${-4+cx*6}deg) rotateX(${2+cy*4}deg) translateZ(${cx*10}px)`;
+});
+
+/* FORM SUBMIT */
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn');
+  btn.textContent='BHEJA JA RAHA HAI...';btn.style.opacity='.7';
+  setTimeout(()=>{
+    btn.textContent='✅ SANDESH PAHUNCH GAYA!';
+    btn.style.background='linear-gradient(145deg,#3da05a,#1d6e34)';btn.style.color='#fff';
+    setTimeout(()=>{btn.textContent='BHEJ DO SANDESH ✉️';btn.style.background='';btn.style.color='';btn.style.opacity='';e.target.reset();},3000);
+  },1500);
+}
+
+/* BULB flicker */
+const bulbEl=document.querySelector('.bulb');
+if(bulbEl){
+  setInterval(()=>{
+    if(Math.random()<.04){bulbEl.style.opacity='.25';setTimeout(()=>{bulbEl.style.opacity='';},55);}
+  },200);
+}
+
+/* FALLBACK — show all reveal elements if observer misses them */
+setTimeout(()=>{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+},800);
+</script>
+</body>
+</html>
